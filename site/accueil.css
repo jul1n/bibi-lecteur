@@ -1,0 +1,6 @@
+/* Accueil : texte plus foncé et focus visible. */
+div#bibi-catcher > .pgroup p strong,
+div#bibi-catcher > .pgroup p em,
+div#bibi-catcher > .pgroup p span,
+div#bibi-catcher > .pgroup p small { color: #3d3d3d; }
+div#bibi-catcher:focus-visible { outline: 4px solid #1d5fbf; outline-offset: -8px; }
