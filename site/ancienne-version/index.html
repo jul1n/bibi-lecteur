@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+
+
+<html id="bibi" lang="fr">
+
+
+	<head>
+
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<!-- Un livre peut contenir du code : seuls les scripts du site s'exécutent. -->
+		<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+
+		<title>Bibi · Lecteur EPUB (ancienne version)</title>
+		<meta name="robots" content="noindex" />
+
+		<!-- # Bibi | EPUB Reader on your website. : © Satoru Matsushima - https://bibi.epub.link or https://github.com/satorumurmur/bibi / Licensed under the MIT License - https://github.com/satorumurmur/bibi/blob/master/LICENSE -->
+
+		<!-- 「わたしのことは『ビビ』と呼んでください。『ビビ』はわたしの名前なんです」 —— エレクトラ・パブリケーヌ『ビビのみぎくるぶし』 -->
+		<!-- 「まあ！　それじゃあやっぱり、『ビビ』はわたしの“名前”だったのですね？」 —— ソフィア・パインアイランド『ビビさんたちのこと』 -->
+		<!-- 「このあたりにビビさんという人がいると聞いて来たのですが、あなたですか？」 —— ビビ・ララルー『ポケットに眼鏡』 -->
+
+		<link id="bibi-style" rel="stylesheet" href="resources/styles/bibi.css" />
+		<link id="bibi-dress" rel="stylesheet" href="wardrobe/everyday/bibi.dress.css" />
+		<link rel="stylesheet" href="accueil.css" />
+		<script id="bibi-script" src="resources/scripts/bibi.js"></script>
+		<script id="bibi-preset" src="presets/default.js" data-bibi-bookshelf=""></script>
+		<script src="accueil.js" defer></script>
+
+	</head>
+
+
+	<body data-bibi-book="">
+
+		<div id="bibi-info">
+			<h1>Bibi, lecteur de livres EPUB dans le navigateur</h1>
+			<ul>
+				<li><a href="https://bibi.epub.link">Bibi | EPUB Reader on your website. (site officiel, en japonais)</a></li>
+				<li><a href="https://github.com/satorumurmur/bibi">Bibi sur GitHub (en anglais)</a></li>
+			</ul>
+		</div>
+
+		<div id="bibi-book-data" data-bibi-book-mimetype="application/epub+zip" hidden="hidden">
+		</div>
+
+	</body>
+
+
+</html>

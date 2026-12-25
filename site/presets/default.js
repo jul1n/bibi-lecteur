@@ -41,7 +41,7 @@ Bibi.preset({
 
 "use-nombre"                 : "yes", // "yes" or "no" or "desktop" or "mobile"
 
-"use-font-size-changer"      : "yes", // "yes" or "no" or "desktop" or "mobile"
+"use-font-size-changer"      : "no", // "yes" or "no" or "desktop" or "mobile" (handled in the unified Aa panel)
 "base-font-size"             : "auto", // Number of pixel or "auto"
 "font-size-scale-per-step"   : 1.25, // Number of scale
 
@@ -105,7 +105,7 @@ Bibi.preset({
 
 "website-name-in-title"    : "", // "" or name of your website replaces string "Bibi" in <title>.
 "website-name-in-menu"     : "", // "" or name of your website appears in setting-menu as a link. (Requires "website-href")
-"website-href"             : "", // "" or URL of your website to be used for the link in setting-menu. (Requires "website-name-in-menu")
+"website-href"             : "https://github.com/jul1n/bibi", // "" or URL of your website to be used for the link in setting-menu. (Requires "website-name-in-menu")
 "remove-bibi-website-link" : false, // true or false (if true, the link to Bibi Website is not to be added in setting-menu)
 
 
@@ -118,7 +118,7 @@ Bibi.preset({
 "default-page-progression-direction" : "ltr", // "ltr" or "rtl". Most of EPUBs have right property in itself, but....
 
 "accept-local-file"                  : "yes", // "yes" or "no" or "desktop" or "mobile". (If it is enabled, Bibi prepares UI for loading files. Conditions for acceptance are <03> at the bottom of this preset file.)
-"accept-bibizine"                    : true, // true or false (If true, Bibi accepts EPUB-like bibiZine formated book. If you are interested in it, please contact the author)
+"accept-bibizine"                    : true, // true or false (If true, Bibi accepts EPUB-like bibiZine formated book.)
 "accept-blob-converted-data"         : true, // true or false (If true, Bibi accepts BLOB object converted from a EPUB File. If you are interested in it, please contact the author)
 "accept-base64-encoded-data"         : true, // true or false (If true, Bibi accepts Base64 string encoded from a EPUB File. If you are interested in it, please contact the author)
 
