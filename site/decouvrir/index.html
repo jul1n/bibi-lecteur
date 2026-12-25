@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibi, lire un EPUB dans le navigateur</title>
+<meta name="description" content="Ouvrez un livre EPUB dans votre navigateur, sans l’envoyer nulle part. Déposez un conte de Perrault gravé par Doré et voyez sa page se recomposer en 3D.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Bibi, lire un EPUB dans le navigateur">
+<meta property="og:description" content="Un livre, tous vos écrans, et rien n’est envoyé. Essayez avec un conte de Perrault gravé par Gustave Doré.">
+<meta property="og:url" content="https://jul1n.github.io/bibi-lecteur/decouvrir/">
+<meta property="og:image" content="https://jul1n.github.io/bibi-lecteur/decouvrir/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La gravure du Petit Chaperon rouge par Gustave Doré sort en relief d’un écran où se lit le conte.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jul1n.github.io/bibi-lecteur/decouvrir/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("bibi-lecteur-decouvrir-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(e){}</script>
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header>
+  <a class="marque" href="../">Bibi</a>
+  <nav aria-label="Liens"><a class="code" href="https://github.com/jul1n/bibi">Code source</a><a class="principal" href="../">Ouvrir Bibi</a><button id="theme" type="button" aria-pressed="false">Thème sombre</button></nav>
+</header>
+<main>
+<section class="recit" id="recit" aria-label="Un livre, trois écrans">
+  <div class="plateau" id="plateau">
+    <div id="scene" tabindex="0" role="group" aria-label="Maquette en 3D du livre et de l’écran" aria-describedby="aide">
+      <div class="repli"><img src="images/reliure.webp" width="820" height="1121" alt="Reliure rouge et or des Contes de Perrault illustrés par Gustave Doré, édition Hetzel."><img src="images/bibi-telephone.webp" width="450" height="840" alt="Le même livre ouvert dans Bibi sur un téléphone : la gravure, le titre et les premières lignes."></div>
+    </div>
+  </div>
+  <div class="textes">
+    <div class="titre">
+      <h1>Lisez vos livres dans le navigateur</h1>
+      <p>Bibi ouvre vos fichiers EPUB sans compte et sans les envoyer. Prenez ce livre et posez-le sur l’écran.</p>
+    </div>
+    <article class="t1"><h2>Un livre sans pages</h2><p>Un EPUB contient du texte et des images. C’est Bibi qui compose les pages pour votre écran. Tournez-les du doigt, agrandissez le texte : les mots se replacent.</p></article>
+    <article class="t2"><h2>Le <span class="nb">marque-page</span> suit</h2><p>Posez-en un, puis continuez à descendre. Le numéro de page change avec l’écran, le passage reste à peu près le même.</p></article>
+    <article class="t3"><h2>Deux pages quand il y a la place</h2><p>Sur un écran large, Bibi met deux pages côte à côte. En japonais, le texte passe en colonnes ; en arabe, les pages se tournent dans l’autre sens. C’est le livre qui le demande.</p></article>
+    <article class="t4" id="t4"><h2>Entrez dans l’image</h2><p id="surimage">Dans Bibi, une illustration touchée s’ouvre en grand. Ici, la gravure de Gustave Doré prend aussi du relief : bougez pour déplacer la lumière, faites glisser pour tourner autour.</p></article>
+  </div>
+    <div class="commandes" id="commandes">
+      <button id="deposer" type="button" class="principal">Déposer le livre</button>
+      <div class="barre" id="barre">
+        <p id="etat" role="status"></p>
+        <div class="pages"><button id="gauche" type="button" aria-label="Page précédente">‹</button><button id="ruban" type="button" aria-pressed="false">Poser un marque-page</button><button id="droite" type="button" aria-label="Page suivante">›</button><button id="aa" type="button" aria-expanded="false" aria-controls="reglages" aria-label="Réglages de lecture">Aa</button></div>
+        <form class="reglages" id="reglages" aria-label="Réglages de lecture">
+          <fieldset><legend>Écran</legend><label><input type="radio" name="ecran" value="telephone" checked><span>Téléphone</span></label><label><input type="radio" name="ecran" value="tablette"><span>Tablette</span></label><label><input type="radio" name="ecran" value="ordinateur"><span>Ordinateur</span></label></fieldset>
+          <fieldset><legend>Livre</legend><label><input type="radio" name="livre" value="fr" checked><span>Perrault</span></label><label><input type="radio" name="livre" value="ar"><span lang="ar">جبران</span></label><label><input type="radio" name="livre" value="ja"><span lang="ja">夏目漱石</span></label></fieldset>
+          <fieldset><legend>Texte</legend><button id="moins" type="button" aria-label="Texte plus petit">A−</button><output id="taille" for="moins plus">100 %</output><button id="plus" type="button" aria-label="Texte plus grand">A+</button></fieldset>
+          <fieldset><legend>Interligne</legend><label><input type="radio" name="interligne" value="0" checked><span>Livre</span></label><label><input type="radio" name="interligne" value="1.35"><span>1,35</span></label><label><input type="radio" name="interligne" value="1.6"><span>1,6</span></label><label><input type="radio" name="interligne" value="1.9"><span>1,9</span></label></fieldset>
+          <fieldset><legend>Police</legend><label><input type="radio" name="police" value="livre" checked><span>Livre</span></label><label><input type="radio" name="police" value="accessible"><span class="lisible">Accessible</span></label></fieldset>
+          <fieldset><legend>Page</legend><label><input type="radio" name="page" value="clair" checked><span class="t-clair">Claire</span></label><label><input type="radio" name="page" value="sepia"><span class="t-sepia">Sépia</span></label><label><input type="radio" name="page" value="sombre"><span class="t-sombre">Sombre</span></label><label><input type="radio" name="page" value="noir"><span class="t-noir">Noire</span></label></fieldset>
+        </form>
+      </div>
+    </div>
+</section>
+
+<section class="morale" aria-labelledby="t-morale">
+  <div class="marge">
+    <h2 id="t-morale">Surlignez la moralité</h2>
+    <p>Choisissez une couleur, puis touchez les vers. Ce sont les quatre couleurs de Bibi, et la citation prend la même forme que dans le lecteur.</p>
+    <div class="outils"><div role="group" aria-label="Couleur du surligneur" class="couleurs"><button type="button" data-c="#fef08a" aria-pressed="true">Jaune</button><button type="button" data-c="#bbf7d0" aria-pressed="false">Vert</button><button type="button" data-c="#bfdbfe" aria-pressed="false">Bleu</button><button type="button" data-c="#fbcfe8" aria-pressed="false">Rose</button></div>
+    <button type="button" id="ecouter">Écouter la moralité</button></div>
+    <p class="citation" id="citation" aria-live="polite">Rien de surligné.</p>
+    <button type="button" id="copier" disabled>Copier la citation</button>
+  </div>
+  <div class="feuillet"><p class="tete">MORALITÉ.</p><div id="vers"><span class="vers">ON voit icy que de jeunes enfans,</span>
+<span class="vers">Sur tout de jeunes filles,</span>
+<span class="vers">Belles, bien faites &amp; gentilles,</span>
+<span class="vers">Font tres-mal d’écouter toute sorte de gens,</span>
+<span class="vers">Et que ce n’est pas chose estrange,</span>
+<span class="vers">S’il en est tant que le loup mange.</span>
+<span class="vers">Ie dis le loup, car tous les loups ;</span>
+<span class="vers">Ne sont pas de la mesme sorte ;</span>
+<span class="vers">Il en est d’une humeur accorte,</span>
+<span class="vers">Sans bruit, sans fiel &amp; sans courroux,</span>
+<span class="vers">Qui privez, complaisans &amp; doux</span>
+<span class="vers">Suivent les jeunes Demoiselles</span>
+<span class="vers">Iusque dans les maisons, jusque dans les ruelles ;</span>
+<span class="vers">Mais, hélas ! qui ne sçait que ces loups doucereux,</span>
+<span class="vers">De tous les loups sont les plus dangereux.</span>
+</div></div>
+</section>
+
+<section class="vrai" aria-labelledby="t-vrai">
+  <h2 id="t-vrai">Et dans le vrai lecteur</h2>
+  <div class="captures"><img class="ordi" src="images/bibi-ordinateur.webp" width="1100" height="688" loading="lazy" alt="Capture de Bibi sur un ordinateur : le conte sur deux pages, la gravure et le titre à gauche."><img class="tel" src="images/bibi-telephone.webp" width="450" height="840" loading="lazy" alt="Capture de Bibi sur un téléphone, page sépia : la gravure, le titre et le début du conte."></div>
+  <p>Captures du lecteur avec le même conte. Vous n’avez pas d’EPUB sous la main ? <a href="le-petit-chaperon-rouge.epub" download>Téléchargez celui-ci (390 ko)</a>, puis ouvrez-le dans Bibi.</p>
+</section>
+
+<section class="prive" id="depot" aria-labelledby="t-prive">
+  <h2 id="t-prive">Essayez avec votre livre. Il reste chez vous.</h2>
+  <p>Le début de votre EPUB prend la place du conte, plus haut dans cette page. Il est lu ici, par votre navigateur : rien n’est envoyé, et la page l’oublie quand vous partez.</p>
+  <p class="actions"><button id="mien" type="button">Choisir un EPUB</button><span>ou déposez-le n’importe où sur la page</span></p><input id="fichier" type="file" accept=".epub,application/epub+zip" hidden aria-label="Choisir un fichier EPUB">
+  <p class="erreur" id="erreur" role="alert"></p>
+</section>
+
+<section class="savoir" aria-labelledby="t-savoir">
+  <h2 id="t-savoir">Bon à savoir</h2>
+  <div class="colonnes">
+  <p><b>Ce que Bibi retient.</b> La dernière page lue, trois marque-pages par livre, vos surlignages et vos notes. Tout est dans ce navigateur : si vous effacez ses données, ils partent avec. Une sauvegarde peut s’exporter.</p>
+  <p><b>Aussi dans le lecteur.</b> Lecture à voix haute avec les voix de votre appareil, recherche dans le livre, notes à exporter en Markdown ou en JSON, lecture par pages ou en défilement.</p>
+  <p><b>Ce qu’il ne fait pas.</b> Les livres protégés par des DRM ne s’ouvrent pas. Une bande dessinée à mise en page fixe garde ses pages, quels que soient vos réglages.</p>
+  <p><b>Navigateur récent.</b> Chrome 103, Firefox 113, Safari 16.4 ou plus.</p>
+  <p><b>Ce que la maquette ajoute.</b> Le relief, la feuille qui se plie et les écrans réduits n’existent que sur cette page. Marges, tailles, interlignes, couleurs et règle des deux pages viennent du code de Bibi.</p>
+  </div>
+  <p class="fin"><a class="principal" href="../">Lire mon livre dans Bibi</a></p>
+</section>
+</main>
+<footer>
+  <p><strong>Bibi est l’œuvre de Satoru Matsushima</strong>, © 2013, sous licence MIT : <a href="https://github.com/satorumurmur/bibi">projet d’origine</a>. Cette version en est dérivée : <a href="https://github.com/jul1n/bibi">son code</a>.</p>
+  <p>Conte : Charles Perrault, <cite>Histoires ou Contes du temps passé</cite>, Claude Barbin, 1697, avec son orthographe, <a href="https://fr.wikisource.org/wiki/Histoires_ou_Contes_du_temps_pass%C3%A9_(1697)/Original/Le_petit_chaperon_rouge">Wikisource</a>. Gravure : Gustave Doré, 1867, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Little_Red_Riding_Hood_(136547615).jpg">Bibliothèque nationale de Pologne</a>. Reliure : édition Hetzel, 1864, CC0, <a href="https://commons.wikimedia.org/wiki/File:Les_Contes_de_Perrault_MET_Dore_LesContesdePerrault_Cover_69-708-32.jpg">Metropolitan Museum of Art</a>.</p>
+  <p>Aussi : Gibran Khalil Gibran, <cite lang="ar">الأجنحة المتكسرة</cite>, 1912, <a href="https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%AD%D8%A9_%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%B3%D8%B1%D8%A9/%D8%AA%D9%88%D8%B7%D8%A6%D8%A9">Wikisource</a> (couverture : simple toile et titre, ce n’est pas l’original) ; Natsume Sōseki, <cite lang="ja">吾輩は猫である</cite>, 1905, avec une coupure signalée, <a href="https://www.aozora.gr.jp/cards/000148/files/789_14547.html">Aozora Bunko</a>, couverture de Hashiguchi Goyō, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Ich_der_Kater.jpg">Wikimedia Commons</a>. <a href="CREDITS.md">Tous les crédits</a>.</p>
+  <p>3D : <a href="vendor/three-LICENSE.txt">Three.js, licence MIT</a>. Police des réglages : <a href="vendor/atkinson-OFL.txt">Atkinson Hyperlegible, licence OFL</a>.</p>
+</footer>
+<p id="aide" class="cache">Entrée dépose le livre. Une fois le livre ouvert, les flèches gauche et droite tournent les pages. Chaque geste a aussi son bouton sous la scène.</p>
+</body>
+</html>
