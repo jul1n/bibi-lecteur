@@ -1,5 +1,5 @@
 // Made by "node build/build.mjs --static": the version is a fingerprint of the files.
-const CACHE_NAME = 'bibi-lecteur-7c5c5de68f44';
+const CACHE_NAME = 'bibi-lecteur-6c7e01aa699e';
 // Books get their own cache, bounded: an EPUB can weigh up to 50 MB and the
 // origin's storage quota is shared. Books can also be pinned/unpinned explicitly
 // from the library UI.
@@ -15,7 +15,7 @@ const SHELL_ASSETS = [
   './resources/icons/icon-192.png',
   './resources/icons/icon-512.png',
   './resources/styles/bibi.css',
-  './resources/styles/bibi-enhancements.css?v=7c5c5de68f44',
+  './resources/styles/bibi-enhancements.css?v=6c7e01aa699e',
   './resources/styles/fonts/MaterialIcons-Regular.woff2',
   './resources/fonts/atkinson-hyperlegible.css',
   './resources/fonts/atkinson-hyperlegible-latin-400-normal.woff2',
@@ -26,12 +26,12 @@ const SHELL_ASSETS = [
   './resources/fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2',
   './wardrobe/everyday/bibi.dress.css',
   './resources/scripts/bibi.js',
-  './resources/scripts/bibi-enhancements.js?v=7c5c5de68f44',
+  './resources/scripts/bibi-enhancements.js?v=6c7e01aa699e',
   './presets/default.js',
   './extensions/sanitizer.js',
   './extensions/zine.js',
-  './resources/styles/bibi-static.css?v=7c5c5de68f44',
-  './resources/scripts/bibi-old-browser.js?v=7c5c5de68f44',
+  './resources/styles/bibi-static.css?v=6c7e01aa699e',
+  './resources/scripts/bibi-old-browser.js?v=6c7e01aa699e',
   './resources/scripts/bibi-tts.js?v=15a14167e4bb',
   './LICENSE.txt',
   './extensions/extractor/at-once.js',
